@@ -1,4 +1,4 @@
-import { IUser } from "@/app/models/IUser";
+import { IUser } from "@/models/IUser";
 import { FC } from "react"
 import User from "../User/User";
 

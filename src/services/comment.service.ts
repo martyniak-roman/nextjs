@@ -11,7 +11,7 @@ const response = await axiosInstance.get<IComment[]>("/comments");
   }
 }
 
-export const getCommentsById = async (id: number): Promise<IComment> => {
+export const getCommentsById = async (id: string): Promise<IComment> => {
     try {
         const response = await axiosInstance.get<IComment>(`/comments/${id}`);
         return response.data;

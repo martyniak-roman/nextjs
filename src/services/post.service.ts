@@ -11,7 +11,7 @@ const response = await axiosInstance.get<IPost[]>("/posts");
   }
 }
 
-export const getPostById = async (id: number): Promise<IPost> => {
+export const getPostById = async (id: string): Promise<IPost> => {
     try {
         const response = await axiosInstance.get<IPost>(`/posts/${id}`);
         return response.data;

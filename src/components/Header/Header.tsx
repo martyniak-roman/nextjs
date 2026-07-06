@@ -4,7 +4,7 @@ const Header = () => {
   return (
     <header className='flex items-center justify-between gap-6 p-4 border bg-gray-800 text-white'>
       <Link href="/" aria-label="Home">
-        VirtualHub
+        SocialHub
       </Link>
       <nav aria-label="Main Navigation">
         <ul className="flex items-center gap-4 list-none m-0 p-0">
