@@ -11,7 +11,7 @@ const response = await axiosInstance.get<IUser[]>("/users");
   }
 }
 
-export const getUserById = async (id: number): Promise<IUser> => {
+export const getUserById = async (id: string): Promise<IUser> => {
     try {
         const response = await axiosInstance.get<IUser>(`/users/${id}`);
         return response.data;
