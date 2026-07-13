@@ -8,24 +8,29 @@ export type CarsProps = {
 
 const Cars = ({ cars }: CarsProps) => {
   return (
-   <main>
-      <div className="flex justify-between">
-        <h1>Cars</h1>
-        <Link href="/cars/create">Add car</Link>
+    <>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Cars</h1>
+
+        <Link
+          href="/cars/create"
+          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium transition hover:bg-gray-100"
+        >
+          Add car
+        </Link>
       </div>
 
       {cars.length === 0 ? (
-        <p>Cars not found</p>
+        <p className="text-gray-500">Cars not found</p>
       ) : (
-        <ul>
+        <ul className="space-y-3">
           {cars.map((car) => (
             <Car key={car.id} car={car} />
           ))}
         </ul>
       )}
-    </main>
+      </>
   );
-}
+};
 
-
-export default Cars
+export default Cars;
