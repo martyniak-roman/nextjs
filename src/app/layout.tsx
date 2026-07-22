@@ -31,11 +31,6 @@ export default function RootLayout({
     <Header />
 
     <main className="grow">{children}</main>
-
-    <footer>
-      <p>Created 2025</p>
-    </footer>
-
       </body>
     </html>
   );
