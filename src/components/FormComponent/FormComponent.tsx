@@ -2,10 +2,10 @@
 
 import { CarFormData, carSchema } from "@/lib/schema";
 import { create } from "@/services/car.service";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import Form from "next/form";
 import { useForm } from "react-hook-form";
+import { joiResolver } from "@hookform/resolvers/joi";
 
 const FormComponent = () => {
   const router = useRouter();
@@ -16,7 +16,7 @@ const FormComponent = () => {
     reset,
     formState: { errors, isSubmitting },
   } = useForm<CarFormData>({
-    resolver: zodResolver(carSchema) as any,
+    resolver: joiResolver(carSchema) as any,
     defaultValues: {
       brand: "",
       price: 0,
