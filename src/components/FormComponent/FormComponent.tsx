@@ -1,7 +1,7 @@
 "use client";
 
 import { CarFormData, carSchema } from "@/lib/schema";
-import { carService } from "@/services/car.service";
+import { create } from "@/services/car.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import Form from "next/form";
@@ -26,7 +26,7 @@ const FormComponent = () => {
 
   const onSubmit = async (data: CarFormData) => {
     try {
-      await carService.create(data as any);
+      await create(data as any);
       reset();
       router.push("/cars");
       router.refresh();
