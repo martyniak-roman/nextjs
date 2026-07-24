@@ -1,8 +1,6 @@
 export interface ICar {
-    id: number;
-    brand: string;
-    price: number;
-    year: number;
+  id: number;
+  brand: string;
+  price: number;
+  year: number;
 }
-
-export type CreateCarDto = <ICar>

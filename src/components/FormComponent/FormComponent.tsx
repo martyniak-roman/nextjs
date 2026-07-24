@@ -1,42 +1,54 @@
-'use client'
+"use client";
 
 import { CarFormData, carSchema } from "@/lib/schema";
 import { carService } from "@/services/car.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import Form from 'next/form'
-import { useForm } from "react-hook-form"
+import Form from "next/form";
+import { useForm } from "react-hook-form";
 
 const FormComponent = () => {
-    const router = useRouter();
+  const router = useRouter();
 
-    const { register, handleSubmit, reset, formState: { errors, isSubmitting },} = useForm<CarFormData>({
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<CarFormData>({
     resolver: zodResolver(carSchema) as any,
     defaultValues: {
-      brand: '',
+      brand: "",
       price: 0,
       year: new Date().getFullYear(),
     },
   });
 
   const onSubmit = async (data: CarFormData) => {
-  try {
-    await carService.create(data as any);
-    reset();
-    router.push('/cars');
-    router.refresh();
-  } catch (error) {
-    console.error(error);
-  }
-};
+    try {
+      await carService.create(data as any);
+      reset();
+      router.push("/cars");
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-    return (
+  return (
     <div className="mx-auto mt-8 max-w-md rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
       <h2 className="mb-4 text-xl font-semibold">Create car</h2>
 
-      <Form action="/cars" onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <Form
+        action="/cars"
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-4"
+      >
         <div>
-          <label htmlFor="brand" className="mb-1 block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="brand"
+            className="mb-1 block text-sm font-medium text-gray-700"
+          >
             Brand
           </label>
           <input
@@ -51,7 +63,10 @@ const FormComponent = () => {
         </div>
 
         <div>
-          <label htmlFor="price" className="mb-1 block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="price"
+            className="mb-1 block text-sm font-medium text-gray-700"
+          >
             Price
           </label>
           <input
@@ -66,7 +81,10 @@ const FormComponent = () => {
         </div>
 
         <div>
-          <label htmlFor="year" className="mb-1 block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="year"
+            className="mb-1 block text-sm font-medium text-gray-700"
+          >
             Year
           </label>
           <input
