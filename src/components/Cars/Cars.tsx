@@ -9,12 +9,12 @@ export type CarsProps = {
 const Cars = ({ cars }: CarsProps) => {
   return (
     <>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Cars</h1>
+      <div className="py-3 mb-6 flex items-center justify-between">
+        <h1 className="mx-3 text-2xl font-semibold">Cars</h1>
 
         <Link
           href="/cars/create"
-          className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium transition hover:bg-gray-100"
+          className="mx-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium transition hover:bg-gray-100"
         >
           Add car
         </Link>
